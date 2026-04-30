@@ -39,7 +39,7 @@ const Button = styled.button`
   cursor: pointer;
 `;
 
-function PhotoThumb({ photo, showImageDetails }) {
+function PhotoThumb({ photo, showImageDetails, addFavorite }) {
   const imgURL =
     "https://www.randyconnolly.com/funwebdev/3rd/images/travel/square150/" +
     photo.filename;
@@ -56,7 +56,15 @@ function PhotoThumb({ photo, showImageDetails }) {
 
         <ButtonRow>
           <Button>View</Button>
-          <Button>♡</Button>
+
+          <Button
+            onClick={(e) => {
+              e.stopPropagation();
+              addFavorite(photo);
+            }}
+          >
+            ❤️
+          </Button>
         </ButtonRow>
       </div>
     </Card>

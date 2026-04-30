@@ -8,7 +8,7 @@ const ListContainer = styled.section`
   gap: 12px;
 `;
 
-function PhotoList({ photos, showImageDetails }) {
+function PhotoList({ photos, showImageDetails, addFavorite }) {
   return (
     <ListContainer>
       {photos.map((photo) => (
@@ -16,6 +16,7 @@ function PhotoList({ photos, showImageDetails }) {
           key={photo.id}
           photo={photo}
           showImageDetails={showImageDetails}
+          addFavorite={addFavorite}
         />
       ))}
     </ListContainer>

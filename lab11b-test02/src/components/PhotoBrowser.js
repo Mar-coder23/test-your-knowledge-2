@@ -10,7 +10,7 @@ const BrowserContainer = styled.main`
   gap: 20px;
 `;
 
-function PhotoBrowser({ photos, updatePhoto }) {
+function PhotoBrowser({ photos, updatePhoto, addFavorite }) {
   const [currentPhoto, setCurrentPhoto] = useState(null);
 
   function showImageDetails(photo) {
@@ -22,7 +22,9 @@ function PhotoBrowser({ photos, updatePhoto }) {
       <PhotoList
         photos={photos}
         showImageDetails={showImageDetails}
+        addFavorite={addFavorite}
       />
+
       <EditPhotoForm
         photo={currentPhoto}
         updatePhoto={updatePhoto}
